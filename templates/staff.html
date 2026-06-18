@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Staff</title>
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+            background-color: #f4f6f7;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        /* Headings */
+        h1 {
+            color: #2c3e50;
+            font-size: 36px;
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        /* Input Fields */
+        input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Buttons */
+        button {
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            text-align: left;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        /* Navigation */
+        nav {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Manage Staff</h1>
+
+    <div>
+        <input type="text" id="staffName" placeholder="Staff Name" />
+        <input type="text" id="staffRole" placeholder="Role" />
+        <input type="text" id="staffContact" placeholder="Contact Number" />
+        <input type="email" id="staffEmail" placeholder="Email" />
+        <input type="text" id="staffAddress" placeholder="Address" />
+        <button onclick="addStaff()">Add Staff</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Staff ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Role</th>
+                <th>Contact Number</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="staffList"></tbody>
+    </table>
+
+    <nav>
+        <a href="/">Back to Home</a>
+    </nav>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

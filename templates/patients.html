@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #34495e;
+            font-size: 36px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #2980b9;
+            font-size: 24px;
+            text-transform: capitalize;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+            display: inline-block;
+        }
+
+        /* Input Fields */
+        input, select, textarea {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #3498db;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+            outline: none;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn-add {
+            background-color: #2ecc71; /* Green */
+            color: white;
+        }
+
+        .btn-add:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .btn-update {
+            background-color: #f39c12; /* Orange */
+            color: white;
+        }
+
+        .btn-update:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background-color: #e74c3c; /* Red */
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            text-align: left;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #e1e1e1;
+        }
+
+        /* Button Positioning */
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .add-btn-container {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            input, select, textarea {
+                width: calc(100% - 20px);
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .add-btn-container {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Hidden Form */
+        .form-container {
+            display: none; /* Initially hide the form */
+            margin-top: 20px;
+        }
+
+    </style>
+    <title>Manage Patients</title>
+</head>
+<body>
+    <h1>Manage Patients</h1>
+
+    <div class="table-header">
+        <h2>Patient List</h2>
+        <div class="add-btn-container">
+            <button class="btn btn-add" onclick="toggleForm()">Add Patient</button>
+        </div>
+    </div>
+
+    <table id="patientsTable" class="table table-striped">
+        <thead>
+            <tr>
+                <th>Patient ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>DOB</th>
+                <th>Gender</th>
+                <th>Contact</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Medical History</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="patientTableBody">
+            <!-- Placeholder for patient data -->
+        </tbody>
+    </table>
+
+    <div class="form-container" id="patientForm">
+        <input type="text" id="patientFirstName" placeholder="First Name" />
+        <input type="text" id="patientLastName" placeholder="Last Name" />
+        <input type="date" id="patientDOB" placeholder="Date of Birth" />
+        <select id="patientGender">
+            <option value="" disabled selected>Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+        <input type="text" id="patientContact" placeholder="Contact Number" />
+        <input type="email" id="patientEmail" placeholder="Email" />
+        <input type="text" id="patientAddress" placeholder="Address" />
+        <textarea id="patientHistory" placeholder="Medical History"></textarea>
+        <button class="btn btn-add" id="submitButton" onclick="addPatient()">Submit </button>
+    </div>
+
+    <nav>
+        <a href="/">Back to Home</a>
+    </nav>
+
+    <script>
+       
+
+// Convert ObjectId to string when needed
+function getObjectId(patient) {
+    return patient._id.$oid || patient._id;
+}
+
+// Function to toggle the form visibility
+function toggleForm() {
+    const formContainer = document.getElementById('patientForm');
+    formContainer.style.display = formContainer.style.display === 'none' || formContainer.style.display === '' ? 'block' : 'none';
+    clearForm();
+}
+
+/************************************************************************ Patient *****************************************************************************************************/
+
+// Add patient function
+async function addPatient() {
+    if (!validateForm()) return;
+
+    const newPatient = {
+        firstName: document.getElementById('patientFirstName').value,
+        lastName: document.getElementById('patientLastName').value,
+        dob: document.getElementById('patientDOB').value,
+        gender: document.getElementById('patientGender').value,
+        contact: document.getElementById('patientContact').value,
+        email: document.getElementById('patientEmail').value,
+        address: document.getElementById('patientAddress').value,
+        medicalHistory: document.getElementById('patientHistory').value
+    };
+
+    try {
+        const response = await fetch('/api/patients', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(newPatient)
+        });
+
+        if (response.ok) {
+            alert('Patient added successfully!');
+            fetchPatients();  // Refresh the patient list after adding
+            clearForm();
+            toggleForm();
+        } else {
+            const errorMessage = await response.json();
+            alert('Error adding patient: ' + errorMessage.error);
+        }
+    } catch (error) {
+        alert('Error adding patient: ' + error);
+    }
+}
+
+// Edit patient function
+async function editPatient(id) {
+    try {
+        const patientData = await fetch(`/api/patients/${id}`);
+        const patient = await patientData.json();
+
+        // Fill form with data
+        document.getElementById('patientFirstName').value = patient.firstName;
+        document.getElementById('patientLastName').value = patient.lastName;
+        document.getElementById('patientDOB').value = patient.dob;
+        document.getElementById('patientGender').value = patient.gender;
+        document.getElementById('patientContact').value = patient.contact;
+        document.getElementById('patientEmail').value = patient.email;
+        document.getElementById('patientAddress').value = patient.address;
+        document.getElementById('patientHistory').value = patient.medicalHistory;
+
+        const submitButton = document.getElementById('submitButton');
+        submitButton.textContent = 'Update Patient';
+        submitButton.setAttribute('onclick', `updatePatient('${id}')`);
+    } catch (error) {
+        alert('Error fetching patient: ' + error);
+    }
+}
+
+// fetch patient
+async function fetchPatients() {
+    try {
+        const response = await fetch('/api/patients');
+        const patients = await response.json();
+
+        const patientTable = document.getElementById('patientsTable');
+        const patientTableBody = document.getElementById('patientTableBody');
+        patientTableBody.innerHTML = '';  // Clear previous data
+
+        if (patients.length === 0) {
+            // If no patients, display a placeholder row
+            patientTableBody.innerHTML = `<tr>
+                                            <td colspan="10" style="text-align:center;">No patients found</td>
+                                          </tr>`;
+        } else {
+            // Loop through patients and populate the table
+            patients.forEach(patient => {
+                const row = `<tr>
+                                <td>${patient._id}</td>
+                                <td>${patient.firstName}</td>
+                                <td>${patient.lastName}</td>
+                                <td>${patient.dob}</td>
+                                <td>${patient.gender}</td>
+                                <td>${patient.contact}</td>
+                                <td>${patient.email}</td>
+                                <td>${patient.address}</td>
+                                <td>${patient.medicalHistory}</td>
+                                <td>
+                                    <button onclick="editPatient('${patient._id}')">Edit</button>
+                                    <button onclick="deletePatient('${patient._id}')">Delete</button>
+                                </td>
+                            </tr>`;
+                patientTableBody.innerHTML += row;
+            });
+        }
+
+        // Ensure the table is always visible
+        patientTable.style.display = 'table';
+    } catch (error) {
+        alert('Error fetching patients: ' + error);
+    }
+}
+
+// Update patient function
+async function updatePatient(id) {
+    const updatedPatient = {
+        firstName: document.getElementById('patientFirstName').value,
+        lastName: document.getElementById('patientLastName').value,
+        dob: document.getElementById('patientDOB').value,
+        gender: document.getElementById('patientGender').value,
+        contact: document.getElementById('patientContact').value,
+        email: document.getElementById('patientEmail').value,
+        address: document.getElementById('patientAddress').value,
+        medicalHistory: document.getElementById('patientHistory').value
+    };
+
+    try {
+        const response = await fetch(`/api/patients/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(updatedPatient)
+        });
+
+        if (response.ok) {
+            alert('Patient updated successfully!');
+            fetchPatients();  // Refresh the patient list after updating
+            clearForm();
+            toggleForm();
+
+            const submitButton = document.getElementById('submitButton');
+            submitButton.textContent = 'Add Patient';
+            submitButton.setAttribute('onclick', 'addPatient()');
+        } else {
+            const errorMessage = await response.json();
+            alert('Error updating patient: ' + errorMessage.error);
+        }
+    } catch (error) {
+        alert('Error updating patient: ' + error);
+    }
+}
+
+// Delete patient function
+async function deletePatient(id) {
+    try {
+        const response = await fetch(`/api/patients/${id}`, {
+            method: 'DELETE'
+        });
+
+        if (response.ok) {
+            alert('Patient deleted successfully!');
+            fetchPatients();  // Refresh the patient list after deleting
+        } else {
+            const errorMessage = await response.json();
+            alert('Error deleting patient: ' + errorMessage.error);
+        }
+    } catch (error) {
+        alert('Error deleting patient: ' + error);
+    }
+}
+
+// Clear form fields
+function clearForm() {
+    document.getElementById('patientFirstName').value = '';
+    document.getElementById('patientLastName').value = '';
+    document.getElementById('patientDOB').value = '';
+    document.getElementById('patientGender').value = '';
+    document.getElementById('patientContact').value = '';
+    document.getElementById('patientEmail').value = '';
+    document.getElementById('patientAddress').value = '';
+    document.getElementById('patientHistory').value = '';
+}
+
+// Form validation
+function validateForm() {
+    const firstName = document.getElementById('patientFirstName').value.trim();
+    const lastName = document.getElementById('patientLastName').value.trim();
+    const dob = document.getElementById('patientDOB').value;
+    const gender = document.getElementById('patientGender').value;
+    const contact = document.getElementById('patientContact').value.trim();
+    const email = document.getElementById('patientEmail').value.trim();
+
+    if (!firstName || !lastName || !dob || !gender || !contact || !email) {
+        alert('Please fill in all required fields.');
+        return false;
+    }
+    return true;
+}
+
+// Load patients on page load
+window.onload = fetchPatients;
+    </script>
+</body>
+</html>

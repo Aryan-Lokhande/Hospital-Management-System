@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Inventory</title>
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        /* Headings */
+        h1 {
+            color: #34495e;
+            font-size: 36px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        /* Input Fields */
+        input {
+            width: calc(100% - 130px); /* Responsive width */
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        /* Buttons */
+        button {
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        /* Navigation Styles */
+        nav {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Manage Inventory</h1>
+
+    <input type="text" id="inventoryItem" placeholder="Item Name" />
+    <input type="number" id="itemQuantity" placeholder="Quantity" />
+    <input type="number" id="restockLevel" placeholder="Restock Level" />
+    <button onclick="addInventory()">Add Inventory Item</button>
+
+    <table id="inventoryTable">
+        <thead>
+            <tr>
+                <th>Inventory ID</th>
+                <th>Item Name</th>
+                <th>Quantity</th>
+                <th>Restock Level</th>
+                <th>Last Updated</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="inventoryList"></tbody>
+    </table>
+
+    <nav>
+        <a href="/">Back to Home</a>
+    </nav>
+
+    <script>
+        // Function to fetch inventory items from MySQL and display them
+function fetchInventory() {
+    fetch('/api/inventory') // Endpoint to fetch inventory items
+        .then(response => response.json())
+        .then(data => {
+            const inventoryList = document.getElementById('inventoryList');
+            inventoryList.innerHTML = '';
+            data.forEach(item => {
+                inventoryList.innerHTML += `
+                    <tr>
+                        <td>${item.id}</td>
+                        <td>${item.name}</td>
+                        <td>${item.quantity}</td>
+                        <td>${item.restockLevel}</td>
+                        <td>${item.lastUpdated}</td>
+                        <td>
+                            <button onclick="updateInventory(${item.id})">Update</button>
+                            <button onclick="deleteInventory(${item.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        });
+}
+
+// Function to add an inventory item
+function addInventory() {
+    const name = document.getElementById('inventoryItem').value;
+    const quantity = document.getElementById('itemQuantity').value;
+    const restockLevel = document.getElementById('restockLevel').value;
+
+    fetch('/api/inventory', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name, quantity, restockLevel })
+    })
+        .then(response => response.json())
+        .then(data => {
+            fetchInventory(); // Refresh inventory list
+            // Clear input fields
+            document.getElementById('inventoryItem').value = '';
+            document.getElementById('itemQuantity').value = '';
+            document.getElementById('restockLevel').value = '';
+        });
+}
+
+// Function to update an inventory item
+function updateInventory(id) {
+    const name = prompt('Enter new item name:');
+    const quantity = prompt('Enter new quantity:');
+    const restockLevel = prompt('Enter new restock level:');
+
+    fetch(`/api/inventory/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name, quantity, restockLevel })
+    })
+        .then(response => response.json())
+        .then(data => {
+            fetchInventory(); // Refresh inventory list
+        });
+}
+
+// Function to delete an inventory item
+function deleteInventory(id) {
+    fetch(`/api/inventory/${id}`, {
+        method: 'DELETE'
+    })
+        .then(response => response.json())
+        .then(data => {
+            fetchInventory(); // Refresh inventory list
+        });
+}
+
+// Initial fetch to load inventory items
+fetchInventory();
+    </script>
+
+</body>
+</html>

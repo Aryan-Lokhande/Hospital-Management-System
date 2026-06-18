@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Appointments</title>
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        /* Headings */
+        h1 {
+            color: #34495e;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Input Fields */
+        input, textarea {
+            width: calc(100% - 40px); /* Responsive width */
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Buttons */
+        button {
+            padding: 10px 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #bdc3c7;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f2f2f2;
+        }
+
+        /* Navigation */
+        nav {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        /* Form Container */
+        .form-container {
+            display: none; /* Initially hidden */
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Manage Appointments</h1>
+
+    <h2>Appointment List</h2>
+    <table id="appointmentsTable">
+        <thead>
+            <tr>
+                <th>Appointment ID</th>
+                <th>Patient ID</th>
+                <th>Doctor ID</th>
+                <th>Appointment Date</th>
+                <th>Appointment Time</th>
+                <th>Reason</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="appointmentsList"></tbody>
+    </table>
+    
+    <h2>Add Appointment</h2>
+    <button class="btn btn-add" onclick="toggleForm()">Add Appointment</button>
+    
+    <div class="form-container" id="appointmentform">
+        <input type="text" id="appointmentID" placeholder="Appointment ID" />
+        <input type="text" id="appointmentPatient" placeholder="Patient ID" />
+        <input type="text" id="doctorID" placeholder="Doctor ID" />
+        <input type="date" id="appointmentDate" />
+        <input type="time" id="appointmentTime" />
+        <textarea id="appointmentReason" placeholder="Reason"></textarea>
+        <button class="btn btn-add" id="submitButton" onclick="addOrUpdateAppointment()">Submit</button>
+    </div>
+
+    <nav>
+        <a href="/">Back to Home</a>
+    </nav>
+
+    <script>
+        /************************************************************************ Appointments *****************************************************************************************************/
+
+let currentAppointmentId = null; // Store the ID of the appointment being edited
+
+// Fetch and display appointments
+function fetchAppointments() {
+    fetch('/api/appointments')
+        .then(response => response.json())
+        .then(data => {
+            const appointmentsList = document.getElementById('appointmentsList');
+            appointmentsList.innerHTML = ''; // Clear existing data
+            data.forEach(appointment => {
+                appointmentsList.innerHTML += `
+                    <tr>
+                        <td>${appointment._id}</td>
+                        <td>${appointment.patient_id}</td>
+                        <td>${appointment.doctor_id}</td>
+                        <td>${appointment.date}</td>
+                        <td>${appointment.time}</td>
+                        <td>${appointment.reason}</td>
+                        <td>
+                            <button onclick="editAppointment('${appointment._id}')">Edit</button>
+                            <button onclick="deleteAppointment('${appointment._id}')">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        })
+        .catch(error => {
+            console.error('Error fetching appointments:', error);
+            alert('Error fetching appointments. Please try again later.');
+        });
+}
+
+// Add or Update an appointment
+function addOrUpdateAppointment() {
+    const appointmentData = {
+        patient_id: document.getElementById('appointmentPatient').value,
+        doctor_id: document.getElementById('doctorID').value,
+        date: document.getElementById('appointmentDate').value,
+        time: document.getElementById('appointmentTime').value,
+        reason: document.getElementById('appointmentReason').value
+    };
+
+    if (currentAppointmentId) {
+        // If we are editing an existing appointment
+        fetch(`/api/appointments/${currentAppointmentId}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(appointmentData)
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(() => {
+                fetchAppointments(); // Refresh the appointment list
+                toggleForm(); // Hide form after submission
+                clearForm(); // Clear input fields
+                currentAppointmentId = null; // Reset the appointment ID
+            })
+            .catch(error => {
+                console.error('Error updating appointment:', error);
+                alert('Error updating appointment. Please try again later.');
+            });
+    } else {
+        // If we are adding a new appointment
+        fetch('/api/appointments', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(appointmentData)
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(() => {
+                fetchAppointments(); // Refresh the appointment list
+                toggleForm(); // Hide form after submission
+                clearForm(); // Clear input fields
+            })
+            .catch(error => {
+                console.error('Error adding appointment:', error);
+                alert('Error adding appointment. Please try again later.');
+            });
+    }
+}
+
+// Edit an appointment
+function editAppointment(id) {
+    // Fetch appointment details
+    fetch(`/api/appointments/${id}`)
+        .then(response => response.json())
+        .then(appointment => {
+            // Populate the form with existing appointment data
+            document.getElementById('appointmentID').value = appointment._id; // Not used for submission
+            document.getElementById('appointmentPatient').value = appointment.patient_id;
+            document.getElementById('doctorID').value = appointment.doctor_id;
+            document.getElementById('appointmentDate').value = appointment.date;
+            document.getElementById('appointmentTime').value = appointment.time;
+            document.getElementById('appointmentReason').value = appointment.reason;
+
+            // Show the form and set the current appointment ID for updating
+            toggleForm();
+            currentAppointmentId = id; // Store the ID of the appointment being edited
+        })
+        .catch(error => {
+            console.error('Error fetching appointment for editing:', error);
+            alert('Error fetching appointment details. Please try again later.');
+        });
+}
+
+// Delete an appointment
+function deleteAppointment(id) {
+    fetch(`/api/appointments/${id}`, {
+        method: 'DELETE'
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            fetchAppointments(); // Refresh the appointment list
+        })
+        .catch(error => {
+            console.error('Error deleting appointment:', error);
+            alert('Error deleting appointment. Please try again later.');
+        });
+}
+
+// Toggle form visibility
+function toggleForm() {
+    const form = document.getElementById('appointmentform');
+    form.style.display = (form.style.display === 'none' || form.style.display === '') ? 'block' : 'none';
+}
+
+// Clear form fields
+function clearForm() {
+    document.getElementById('appointmentID').value = ''; // Clear the hidden input
+    document.getElementById('appointmentPatient').value = '';
+    document.getElementById('doctorID').value = '';
+    document.getElementById('appointmentDate').value = '';
+    document.getElementById('appointmentTime').value = '';
+    document.getElementById('appointmentReason').value = '';
+}
+
+// Fetch appointments on page load
+document.addEventListener('DOMContentLoaded', fetchAppointments);
+    </script>
+</body>
+</html>

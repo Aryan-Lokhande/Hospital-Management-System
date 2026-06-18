@@ -1,0 +1,348 @@
+// Appointment 
+
+[{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c08"
+  },
+  "AppointmentID": 1,
+  "PatientID": 101,
+  "DoctorID": 201,
+  "AppointmentDate": {
+    "$date": "2024-10-25T00:00:00.000Z"
+  },
+  "AppointmentTime": "09:00",
+  "Reason": "Regular Checkup"
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c09"
+  },
+  "AppointmentID": 2,
+  "PatientID": 102,
+  "DoctorID": 202,
+  "AppointmentDate": {
+    "$date": "2024-10-26T00:00:00.000Z"
+  },
+  "AppointmentTime": "10:30",
+  "Reason": "Consultation"
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c0a"
+  },
+  "AppointmentID": 3,
+  "PatientID": 103,
+  "DoctorID": 203,
+  "AppointmentDate": {
+    "$date": "2024-10-27T00:00:00.000Z"
+  },
+  "AppointmentTime": "11:00",
+  "Reason": "Follow-up"
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c0b"
+  },
+  "AppointmentID": 4,
+  "PatientID": 104,
+  "DoctorID": 204,
+  "AppointmentDate": {
+    "$date": "2024-10-28T00:00:00.000Z"
+  },
+  "AppointmentTime": "13:30",
+  "Reason": "Vaccination"
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c0c"
+  },
+  "AppointmentID": 5,
+  "PatientID": 105,
+  "DoctorID": 205,
+  "AppointmentDate": {
+    "$date": "2024-10-29T00:00:00.000Z"
+  },
+  "AppointmentTime": "14:00",
+  "Reason": "Health Screening"
+}]
+
+
+
+// Bills 
+
+[{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c0d"
+  },
+  "BillID": 1,
+  "PatientID": 101,
+  "Amount": 150,
+  "Status": "Paid",
+  "BillDate": {
+    "$date": "2024-10-20T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c0e"
+  },
+  "BillID": 2,
+  "PatientID": 102,
+  "Amount": 200,
+  "Status": "Pending",
+  "BillDate": {
+    "$date": "2024-10-21T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c0f"
+  },
+  "BillID": 3,
+  "PatientID": 103,
+  "Amount": 300,
+  "Status": "Paid",
+  "BillDate": {
+    "$date": "2024-10-22T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c10"
+  },
+  "BillID": 4,
+  "PatientID": 104,
+  "Amount": 250,
+  "Status": "Paid",
+  "BillDate": {
+    "$date": "2024-10-23T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c11"
+  },
+  "BillID": 5,
+  "PatientID": 105,
+  "Amount": 120,
+  "Status": "Pending",
+  "BillDate": {
+    "$date": "2024-10-24T00:00:00.000Z"
+  }
+}]
+
+
+
+// inventory
+
+[{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c12"
+  },
+  "InventoryID": 1,
+  "ItemName": "Syringe",
+  "Quantity": 100,
+  "RestockLevel": 20,
+  "LastUpdated": {
+    "$date": "2024-10-15T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c13"
+  },
+  "InventoryID": 2,
+  "ItemName": "Bandages",
+  "Quantity": 200,
+  "RestockLevel": 50,
+  "LastUpdated": {
+    "$date": "2024-10-16T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c14"
+  },
+  "InventoryID": 3,
+  "ItemName": "Pain Relievers",
+  "Quantity": 150,
+  "RestockLevel": 30,
+  "LastUpdated": {
+    "$date": "2024-10-17T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c15"
+  },
+  "InventoryID": 4,
+  "ItemName": "Antibiotics",
+  "Quantity": 75,
+  "RestockLevel": 10,
+  "LastUpdated": {
+    "$date": "2024-10-18T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c16"
+  },
+  "InventoryID": 5,
+  "ItemName": "Thermometers",
+  "Quantity": 50,
+  "RestockLevel": 15,
+  "LastUpdated": {
+    "$date": "2024-10-19T00:00:00.000Z"
+  }
+}]
+
+
+
+// Patients
+
+[{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c17"
+  },
+  "PatientID": 101,
+  "FirstName": "John",
+  "LastName": "Doe",
+  "DOB": {
+    "$date": "1990-01-01T00:00:00.000Z"
+  },
+  "Gender": "Male",
+  "Contact": "1234567890",
+  "Email": "johndoe@example.com",
+  "Address": "123 Main St, City",
+  "MedicalHistory": "No known allergies."
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c18"
+  },
+  "PatientID": 102,
+  "FirstName": "Jane",
+  "LastName": "Smith",
+  "DOB": {
+    "$date": "1985-05-05T00:00:00.000Z"
+  },
+  "Gender": "Female",
+  "Contact": "0987654321",
+  "Email": "janesmith@example.com",
+  "Address": "456 Elm St, City",
+  "MedicalHistory": "Asthma."
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c19"
+  },
+  "PatientID": 103,
+  "FirstName": "Alice",
+  "LastName": "Johnson",
+  "DOB": {
+    "$date": "1992-07-15T00:00:00.000Z"
+  },
+  "Gender": "Female",
+  "Contact": "1122334455",
+  "Email": "alicejohnson@example.com",
+  "Address": "789 Oak St, City",
+  "MedicalHistory": "Diabetes."
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c1a"
+  },
+  "PatientID": 104,
+  "FirstName": "Bob",
+  "LastName": "Brown",
+  "DOB": {
+    "$date": "1980-09-20T00:00:00.000Z"
+  },
+  "Gender": "Male",
+  "Contact": "5566778899",
+  "Email": "bobbrown@example.com",
+  "Address": "321 Pine St, City",
+  "MedicalHistory": "High blood pressure."
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c1b"
+  },
+  "PatientID": 105,
+  "FirstName": "Charlie",
+  "LastName": "Davis",
+  "DOB": {
+    "$date": "1995-11-30T00:00:00.000Z"
+  },
+  "Gender": "Male",
+  "Contact": "2233445566",
+  "Email": "charliedavis@example.com",
+  "Address": "654 Maple St, City",
+  "MedicalHistory": "No known allergies."
+}]
+
+
+
+
+// Staff
+
+[{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c1c"
+  },
+  "StaffID": 1,
+  "FirstName": "Emma",
+  "LastName": "Wilson",
+  "Role": "Nurse",
+  "ContactNumber": "9988776655",
+  "Email": "emmawilson@example.com",
+  "Address": "123 Hospital Rd, City"
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c1d"
+  },
+  "StaffID": 2,
+  "FirstName": "Liam",
+  "LastName": "Miller",
+  "Role": "Doctor",
+  "ContactNumber": "1122334455",
+  "Email": "liammiller@example.com",
+  "Address": "456 Hospital St, City"
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c1e"
+  },
+  "StaffID": 3,
+  "FirstName": "Olivia",
+  "LastName": "Taylor",
+  "Role": "Receptionist",
+  "ContactNumber": "9988112233",
+  "Email": "oliviataylor@example.com",
+  "Address": "789 Hospital Ave, City"
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c1f"
+  },
+  "StaffID": 4,
+  "FirstName": "Noah",
+  "LastName": "Anderson",
+  "Role": "Technician",
+  "ContactNumber": "3344556677",
+  "Email": "noahanderson@example.com",
+  "Address": "321 Hospital Blvd, City"
+},
+{
+  "_id": {
+    "$oid": "6714986823c3aa0f4bfe9c20"
+  },
+  "StaffID": 5,
+  "FirstName": "Sophia",
+  "LastName": "Garcia",
+  "Role": "Pharmacist",
+  "ContactNumber": "6677889900",
+  "Email": "sophiagarcia@example.com",
+  "Address": "654 Hospital Ct, City"
+}]
