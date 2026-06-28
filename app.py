@@ -2,12 +2,16 @@ from flask import Flask, jsonify, request, render_template
 from flask_pymongo import PyMongo
 from flask_cors import CORS
 from bson import ObjectId
+import os
 
 app = Flask(__name__)
 CORS(app)  
 
 # MongoDB configuration
-app.config['MONGO_URI'] = 'mongodb://localhost:27017/Hospital_Database'
+app.config["MONGO_URI"] = os.environ.get(
+    "MONGO_URI",
+    "mongodb://localhost:27017/Hospital_Database"
+)
 mongo = PyMongo(app)
 
 # Render HTML pages
